@@ -505,8 +505,9 @@ export default function Portfolio() {
                 Técnico de levantamiento y análisis de operaciones estadísticas
               </h3>
               <p className="role-lead">
-                Trabajo con registros administrativos e indicadores nacionales:
-                desde la depuración de los datos hasta los informes y manuales.
+                Trabajo con el sector económico: 133 indicadores vinculados a 34
+                instituciones productoras de información estadística y 44
+                fuentes de datos.
               </p>
               <ol className="experience-list">
                 <li>
