@@ -491,111 +491,6 @@ h3 {
   font-size: 11px;
 }
 
-.game-tabs {
-  height: auto !important;
-  border: 1px solid var(--border);
-  padding: 5px !important;
-  background: var(--card);
-}
-.game-tabs button {
-  padding: 10px 22px;
-  font-size: 15px;
-}
-.game-tabs button[data-active] {
-  background: var(--primary);
-  color: var(--background);
-}
-.portfolio-tabs {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-}
-.game-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  margin-top: 24px;
-  border: 1px solid var(--border);
-  background: var(--card);
-}
-.game-description {
-  padding: 40px;
-}
-.game-description h3 {
-  font:
-    34px/1.2 Georgia,
-    serif;
-}
-.game-description p,
-.game-notes {
-  color: var(--muted-foreground);
-  font-size: 16px;
-}
-.game-notes {
-  margin-top: 35px;
-  border-top: 1px solid var(--border);
-  padding-top: 24px;
-}
-.game-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-.game-tech span {
-  border: 1px solid #c6f36b52;
-  border-radius: 999px;
-  padding: 5px 9px;
-  color: var(--primary);
-  font: 12px/1.4 monospace;
-}
-.game-stage {
-  display: grid;
-  min-height: 350px;
-  background: #061716;
-  align-content: center;
-}
-.game-start {
-  display: grid;
-  justify-items: center;
-  gap: 25px;
-  padding: 50px 25px;
-}
-.game-symbol {
-  color: var(--primary);
-  font:
-    85px Georgia,
-    serif;
-}
-.game-start small {
-  max-width: 290px;
-  color: var(--muted-foreground);
-  font-size: 13px;
-  text-align: center;
-}
-.primary {
-  border: 0;
-  border-radius: 4px;
-  padding: 12px 24px;
-  background: var(--primary);
-  color: var(--background);
-  font-size: 16px;
-}
-.primary:hover {
-  box-shadow: 0 8px 24px #c6f36b2e;
-  transform: translateY(-2px);
-}
-.game-stage iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
-.ttt-frame {
-  height: 590px;
-}
-.tetris-frame {
-  height: 680px;
-}
-
 .timeline,
 .education-main {
   display: grid;
@@ -710,8 +605,8 @@ h3 {
   border-top: 1px solid var(--border);
   padding: 25px 0;
 }
-.courses h3,
-.stack h3 {
+.courses h4,
+.stack h4 {
   margin-bottom: 8px;
   font-size: 19px;
 }
@@ -726,9 +621,94 @@ h3 {
   gap: 0 28px;
 }
 
+.subheading {
+  margin: 52px 0 0;
+  font:
+    24px/1.3 Georgia,
+    serif;
+}
+.subheading + .courses,
+.subheading + .stack {
+  margin-top: 22px;
+}
+.course-meta {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font: 12px/1.6 monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.courses .text-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.contributions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.contribution {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  padding: 32px;
+  background: var(--card);
+}
+.contribution:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+.contribution h3 {
+  margin-bottom: 14px;
+  font:
+    27px/1.3 Georgia,
+    serif;
+}
+.contribution p {
+  margin-bottom: 26px;
+  color: var(--muted-foreground);
+}
+.contribution-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.hero-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+.cv-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 4px;
+  padding: 12px 22px;
+  background: var(--primary);
+  color: var(--background);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cv-button:hover {
+  color: var(--background);
+  transform: translateY(-2px);
+}
+
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 24px;
   margin-top: 4px;
   font-size: 16px;
@@ -915,9 +895,6 @@ footer {
   .area:nth-child(3) {
     padding-left: 0;
   }
-  .game-layout {
-    grid-template-columns: 1fr 1fr;
-  }
   .project-copy {
     padding: 22px;
   }
@@ -992,8 +969,7 @@ footer {
     gap: 18px;
     margin-bottom: 30px;
   }
-  .projects,
-  .game-layout {
+  .projects {
     grid-template-columns: 1fr;
   }
   .project-visual {
@@ -1016,9 +992,6 @@ footer {
   }
   .number {
     margin-bottom: 20px;
-  }
-  .game-description {
-    padding: 26px;
   }
   .timeline,
   .education-main {
@@ -1045,6 +1018,16 @@ footer {
   }
   .case-study-grid > div:last-child {
     grid-column: auto;
+  }
+  .contributions {
+    grid-template-columns: 1fr;
+  }
+  .contribution {
+    padding: 24px;
+  }
+  .hero-actions {
+    align-items: flex-start;
+    margin-top: 26px;
   }
   .contact-links {
     grid-template-columns: 1fr;

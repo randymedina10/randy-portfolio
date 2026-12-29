@@ -4,9 +4,9 @@ export const linkedin = 'https://www.linkedin.com/in/randymedinaa5';
 export const navItems = [
   ['Áreas de enfoque', 'areas'],
   ['Proyectos', 'proyectos'],
-  ['Juegos', 'juegos'],
   ['Trayectoria laboral', 'trayectoria'],
   ['Formación académica', 'formacion'],
+  ['Contribuciones', 'contribuciones'],
   ['Contacto', 'contacto'],
 ] as const;
 
@@ -28,9 +28,9 @@ export const projects = [
     type: 'Business Intelligence',
     status: 'Caso de portafolio',
     metrics: [
-      '1.417 empleados',
-      '16,3 % de rotación',
-      '84 bajas en Administración',
+      '1,417 empleados',
+      '16.3 % de rotación',
+      'Ventas: 25.1 % de bajas',
     ],
     problem:
       'Entender qué perfiles, departamentos y condiciones aparecen con mayor frecuencia en la rotación.',
@@ -38,9 +38,9 @@ export const projects = [
     method:
       'Preparación en Power Query, medidas DAX y un dashboard segmentado por departamento, salario, edad y rol.',
     finding:
-      'Administración concentra 84 de las 231 bajas observadas (36 %), seguida de Ventas con 52 (23 %).',
+      'Administración acumula más bajas (84 de 231), pero Ventas tiene la tasa más alta: 25.1 % (52 de 207) frente a 20.7 % (84 de 406).',
     deliverable:
-      'Dashboard interactivo con 1.417 empleados analizados y segmentación por departamento, edad, salario y rol.',
+      'Dashboard interactivo con 1,417 empleados analizados y segmentación por departamento, edad, salario y rol.',
     limitation:
       'Las diferencias observadas describen asociaciones en este conjunto de datos; no demuestran causalidad ni impacto empresarial.',
     technologies: 'Power BI · Power Query · DAX',
@@ -55,9 +55,9 @@ export const projects = [
     type: 'Business Intelligence',
     status: 'Caso de portafolio',
     metrics: [
-      '$1.928.888 en ventas',
-      '$247.961 de ganancia',
-      'Teléfonos: $279.464',
+      '$1,928,888 en ventas',
+      '$247,961 de ganancia',
+      'Teléfonos: $279,464',
     ],
     problem:
       'Reunir en una sola lectura el desempeño mensual, territorial y por cliente del negocio.',
@@ -65,7 +65,7 @@ export const projects = [
     method:
       'Tablas dinámicas, gráficos vinculados y segmentadores para navegar los resultados.',
     finding:
-      'Teléfonos es la categoría con mayor venta acumulada, con $279.464; diciembre registra el mayor total mensual, con aproximadamente $241 mil.',
+      'Teléfonos es la categoría con mayor venta acumulada, con $279,464; diciembre registra el mayor total mensual, con aproximadamente $241 mil.',
     deliverable:
       'Dashboard interactivo en Excel con ventas y ganancias, comparación anual, ranking de clientes y distribución territorial.',
     limitation:
@@ -81,14 +81,14 @@ export const projects = [
     repo: 'regresion-estadistica-r',
     type: 'Estadística',
     status: 'Proyecto reproducible',
-    metrics: ['32 automóviles', 'R² ajustado 0,815', 'RMSE LOO 2,78 mpg'],
+    metrics: ['32 automóviles', 'R² ajustado 0.815', 'RMSE LOO 2.78 mpg'],
     problem:
       'Estimar cómo se relacionan el peso y la potencia con el consumo de combustible.',
     data: '32 automóviles del conjunto histórico mtcars.',
     method:
       'Modelo OLS, intervalos de confianza al 95 %, análisis de residuos e identificación de observaciones influyentes.',
     finding:
-      'El modelo obtiene R² ajustado de 0,815 y RMSE leave-one-out de 2,78 mpg, frente a 6,12 mpg para la referencia basada en la media.',
+      'El modelo obtiene R² ajustado de 0.815 y RMSE leave-one-out de 2.78 mpg, frente a 6.12 mpg para la referencia basada en la media.',
     deliverable:
       'Análisis reproducible con coeficientes, intervalos al 95 %, predicciones, validación y diagnósticos de residuos e influencia.',
     limitation:
@@ -111,7 +111,7 @@ export const projects = [
     method:
       'Comparación de baseline, regresión logística y random forest con validación cruzada estratificada de cinco particiones.',
     finding:
-      'Random forest fue el modelo seleccionado: F1 macro de 0,985 en validación cruzada y 100 % de exactitud en las 45 muestras de prueba.',
+      'Random forest fue el modelo seleccionado: F1 macro de 0.985 en validación cruzada y 100 % de exactitud en las 45 muestras de prueba.',
     deliverable:
       'Pipeline reproducible con separación estratificada, comparación de tres modelos, predicciones auditables y matriz de confusión.',
     limitation:
@@ -178,4 +178,81 @@ export const capabilities = [
     'Comunicación de resultados',
     'Power BI · visualización · reportes · documentación',
   ],
+] as const;
+
+export const cvFile = '/cv/CV-Randy-Medina.pdf';
+
+export const courses: {
+  name: string;
+  source: string;
+  date?: string;
+  hours?: string;
+  certificate?: string;
+}[] = [
+  {
+    name: 'Aplicación del Código Nacional de Buenas Prácticas para las Estadísticas Oficiales',
+    source: 'Escuela Nacional de Estadística · ONE',
+    date: 'DIC 2026',
+  },
+  {
+    name: 'Estadística, programación y análisis de datos con R',
+    source: 'Udemy',
+    date: 'DIC 2026',
+    hours: '9.5 H',
+    certificate: 'https://ude.my/UC-786f499c-2a0b-4ef7-86d5-be4eacfa2236',
+  },
+  {
+    name: 'Diplomado en Arquitectura de Datos y Estadísticas para la Gestión Pública',
+    source: 'Escuela Nacional de Estadística · ONE',
+    date: 'NOV 2026',
+    hours: '66 H',
+  },
+  {
+    name: 'Análisis en Microsoft Excel: Power Pivot, DAX y Power Query',
+    source: 'Udemy',
+    date: 'SEP 2026',
+    hours: '28 H',
+    certificate: 'https://ude.my/UC-7535354c-c4a6-4a61-bb97-b0854228c423',
+  },
+  {
+    name: 'Building Hands-on Skills in Deterministic and Probabilistic Record Linkage',
+    source: 'División de Estadística de las Naciones Unidas · Data For Now',
+    date: 'AGO 2026',
+    hours: '27 H',
+  },
+  {
+    name: 'Power BI Introducción',
+    source: 'Universidad Domínico Americano (UNICDA)',
+    date: 'MAR 2026',
+    hours: '20 H',
+  },
+  {
+    name: 'Introducción a la Base de Datos',
+    source: 'Instituto Tecnológico de Las Américas (ITLA)',
+    date: 'JUN 2024',
+    hours: '20 H',
+  },
+  {
+    name: 'Ciencia de Datos para la Explotación de Datos',
+    source: 'Escuela Nacional de Estadística · ONE',
+  },
+];
+
+// Solo trabajos ya publicados oficialmente.
+export const contributions = [
+  {
+    type: 'Plan nacional',
+    year: '2026',
+    title: 'Plan Estadístico Nacional 2025-2028',
+    desc: 'Instrumento que orienta la producción, la coordinación y la calidad de las estadísticas oficiales del país.',
+    url: 'https://www.one.gob.do/publicaciones/2026/plan-estadistico-nacional-2025-2028/',
+  },
+  {
+    type: 'Diagnóstico e informe',
+    year: '2026',
+    title:
+      'Aprovechamiento estadístico de los registros administrativos sobre migración',
+    desc: 'Diagnóstico del uso estadístico de los registros administrativos sobre migración en instituciones priorizadas.',
+    url: 'https://www.one.gob.do/publicaciones/2026/diagnostico-e-informe-de-aprovechamiento-estadistico-de-los-registros-administrativos-sobre-migracion-de-instituciones-priorizadas/',
+  },
 ] as const;

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUp, Mail, Phone } from 'lucide-react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { ArrowUp, Download, Mail, Phone } from 'lucide-react';
 import {
   Dialog,
   DialogClose,
@@ -9,10 +9,12 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   areas,
   capabilities,
+  contributions,
+  courses,
+  cvFile,
   github,
   linkedin,
   navItems,
@@ -223,10 +225,6 @@ function ProjectCard({
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
   const [selected, setSelected] = useState<Project | null>(null);
-  const [game, setGame] = useState('tres-en-raya');
-  const [playing, setPlaying] = useState(false);
-  const [gameSrc, setGameSrc] = useState('');
-  const gameRequest = useRef(0);
   const [activeSection, setActiveSection] = useState('');
   const [showTop, setShowTop] = useState(false);
 
@@ -285,27 +283,6 @@ export default function Portfolio() {
     (project) => filter === 'Todos' || project.type === filter,
   );
 
-  const startGame = async (gameName: string) => {
-    const request = ++gameRequest.current;
-    const directory = '/games/' + gameName;
-    const htmlUrl = directory + '/index.html';
-    let resolvedUrl = htmlUrl;
-
-    setPlaying(true);
-    setGameSrc('');
-    try {
-      const response = await fetch(htmlUrl, {
-        method: 'HEAD',
-        cache: 'no-store',
-      });
-      if (!response.ok) resolvedUrl = directory + '/index';
-    } catch {
-      // Static hosts that preserve .html use the original URL.
-    }
-
-    if (request === gameRequest.current) setGameSrc(resolvedUrl);
-  };
-
   return (
     <>
       <a className="skip" href="#contenido">
@@ -359,9 +336,14 @@ export default function Portfolio() {
               Estadístico Nacional: desde su levantamiento y preparación hasta
               el análisis y la comunicación de resultados.
             </p>
-            <a href="#proyectos" className="hero-link">
-              Explorar mi trabajo <span aria-hidden="true">↓</span>
-            </a>
+            <div className="hero-actions">
+              <a href={cvFile} className="cv-button" download>
+                <Download aria-hidden="true" size={17} /> Descargar CV
+              </a>
+              <a href="#proyectos" className="hero-link">
+                Explorar mi trabajo <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
           <div className="process" aria-label="Proceso de trabajo">
             {processSteps.map(([number, name, actions], index) => (
@@ -446,134 +428,9 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section id="juegos" className="section games-section">
-          <p className="eyebrow" data-reveal>
-            03 / LABORATORIO
-          </p>
-          <SectionHeading description="Dos proyectos de lógica desarrollados originalmente en Python y adaptados a JavaScript para ejecutarse directamente en el navegador.">
-            También se aprende
-            <br />
-            <em>jugando.</em>
-          </SectionHeading>
-          <div data-reveal>
-            <Tabs
-              className="portfolio-tabs"
-              value={game}
-              onValueChange={(value) => {
-                gameRequest.current += 1;
-                setGame(String(value));
-                setPlaying(false);
-                setGameSrc('');
-              }}
-            >
-              <TabsList className="game-tabs">
-                <TabsTrigger value="tres-en-raya">Tres en raya</TabsTrigger>
-                <TabsTrigger value="tetris">Tetris</TabsTrigger>
-              </TabsList>
-              {['tres-en-raya', 'tetris'].map((currentGame) => (
-                <TabsContent key={currentGame} value={currentGame}>
-                  <div className="game-layout">
-                    <div className="game-description">
-                      <p className="eyebrow">
-                        PYTHON · JAVASCRIPT / PROYECTO PERSONAL
-                      </p>
-                      <h3>
-                        {currentGame === 'tetris'
-                          ? 'Orden dentro del caos.'
-                          : 'Tres casillas. Una estrategia.'}
-                      </h3>
-                      <p>
-                        {currentGame === 'tetris'
-                          ? 'Siete piezas, líneas que desaparecen y una partida que acelera. Mueve, gira y encaja cada bloque.'
-                          : 'Juega con otra persona o reta a la computadora. Elige tu ficha y completa una fila, columna o diagonal.'}
-                      </p>
-                      <a
-                        className="text-link"
-                        href={
-                          github +
-                          (currentGame === 'tetris'
-                            ? 'tetris-python'
-                            : 'tres-en-raya-python')
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Ver código en GitHub <i aria-hidden="true">↗</i>
-                      </a>
-                      <div
-                        className="game-tech"
-                        aria-label="Conceptos técnicos del proyecto"
-                      >
-                        {(currentGame === 'tetris'
-                          ? [
-                              'Matrices',
-                              'Detección de colisiones',
-                              'Gestión de estados',
-                              'Dificultad progresiva',
-                            ]
-                          : [
-                              'Minimax',
-                              'Árbol de decisiones',
-                              'Estados del juego',
-                            ]
-                        ).map((concept) => (
-                          <span key={concept}>{concept}</span>
-                        ))}
-                      </div>
-                      <div className="game-notes">
-                        {currentGame === 'tetris'
-                          ? 'Teclado: flechas para mover y girar · espacio para caída rápida · P para pausar. Controles táctiles incluidos.'
-                          : 'Tres niveles: fácil para practicar, medio con táctica y difícil con Minimax. También conserva el modo de dos jugadores.'}
-                      </div>
-                    </div>
-                    <div className="game-stage">
-                      {playing && currentGame === game && gameSrc ? (
-                        <iframe
-                          title={
-                            currentGame === 'tetris'
-                              ? 'Jugar Tetris'
-                              : 'Jugar tres en raya'
-                          }
-                          src={gameSrc}
-                          className={
-                            currentGame === 'tetris'
-                              ? 'tetris-frame'
-                              : 'ttt-frame'
-                          }
-                        />
-                      ) : (
-                        <div className="game-start">
-                          <span className="game-symbol" aria-hidden="true">
-                            {currentGame === 'tetris' ? '▟' : '× ○'}
-                          </span>
-                          <button
-                            className="primary"
-                            disabled={playing && currentGame === game}
-                            onClick={() => void startGame(currentGame)}
-                          >
-                            {playing && currentGame === game
-                              ? 'Preparando juego…'
-                              : 'Jugar ' +
-                                (currentGame === 'tetris'
-                                  ? 'Tetris'
-                                  : 'tres en raya')}
-                          </button>
-                          <small>
-                            El juego se ejecuta localmente en tu navegador.
-                          </small>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </TabsContent>
-              ))}
-            </Tabs>
-          </div>
-        </section>
-
         <section id="trayectoria" className="section">
           <p className="eyebrow" data-reveal>
-            04 / TRAYECTORIA LABORAL
+            03 / TRAYECTORIA LABORAL
           </p>
           <SectionHeading description="Precisión en el análisis, ética en el manejo de la información y claridad al compartir resultados.">
             Datos con
@@ -659,7 +516,7 @@ export default function Portfolio() {
 
         <section id="formacion" className="section">
           <p className="eyebrow" data-reveal>
-            05 / FORMACIÓN ACADÉMICA
+            04 / FORMACIÓN ACADÉMICA
           </p>
           <SectionHeading description="Formación universitaria y cursos enfocados en convertir fundamentos estadísticos en soluciones aplicadas.">
             Una base estadística.
@@ -682,40 +539,80 @@ export default function Portfolio() {
               </p>
             </div>
           </div>
+          <h3 className="subheading" data-reveal>
+            Cursos y diplomados
+          </h3>
           <div className="courses">
-            {[
-              ['Power BI', 'Universidad Dominico Americano'],
-              ['Excel: Power Pivot, DAX y Power Query', 'Udemy'],
-              [
-                'Introducción a las bases de datos',
-                'Instituto Tecnológico de Las Américas (ITLA)',
-              ],
-              [
-                'Ciencia de Datos para la Explotación de Datos',
-                'Escuela Nacional de Estadística · ONE',
-              ],
-            ].map(([name, source], index) => (
-              <div
-                key={name}
-                data-reveal
-                style={{ '--delay': `${(index % 2) * 70}ms` } as CSSProperties}
-              >
-                <h3>{name}</h3>
-                <p>{source}</p>
-              </div>
-            ))}
+            {courses.map(
+              ({ name, source, date, hours, certificate }, index) => (
+                <div
+                  key={name}
+                  data-reveal
+                  style={
+                    { '--delay': `${(index % 2) * 70}ms` } as CSSProperties
+                  }
+                >
+                  {date && (
+                    <span className="course-meta">
+                      {[date, hours].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                  <h4>{name}</h4>
+                  <p>{source}</p>
+                  {certificate && (
+                    <a
+                      className="text-link"
+                      href={certificate}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={'Ver certificado de ' + name}
+                    >
+                      Ver certificado <i aria-hidden="true">↗</i>
+                    </a>
+                  )}
+                </div>
+              ),
+            )}
           </div>
         </section>
 
-        <section className="section" id="capacidades">
+        <section className="section" id="contribuciones">
           <p className="eyebrow" data-reveal>
-            06 / CAPACIDADES
+            05 / CONTRIBUCIONES
           </p>
-          <SectionHeading description="Las tecnologías se organizan por lo que permiten diseñar, analizar, gestionar y comunicar.">
+          <SectionHeading description="Publicaciones oficiales de la Oficina Nacional de Estadística en las que he colaborado y las capacidades que aplico en ese trabajo.">
             Herramientas al servicio
             <br />
             <em>de una contribución.</em>
           </SectionHeading>
+          <div className="contributions">
+            {contributions.map(({ type, year, title, desc, url }, index) => (
+              <a
+                key={url}
+                className="contribution"
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                data-reveal
+                style={{ '--delay': `${index * 90}ms` } as CSSProperties}
+              >
+                <span className="course-meta">
+                  {type} · {year}
+                </span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <span className="contribution-foot">
+                  <span>Colaborador · ONE</span>
+                  <span className="text-link">
+                    Ver publicación <i aria-hidden="true">↗</i>
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <h3 className="subheading" data-reveal>
+            Capacidades
+          </h3>
           <div className="stack">
             {capabilities.map(([name, description], index) => (
               <div
@@ -723,7 +620,7 @@ export default function Portfolio() {
                 data-reveal
                 style={{ '--delay': `${index * 70}ms` } as CSSProperties}
               >
-                <h3>{name}</h3>
+                <h4>{name}</h4>
                 <p>{description}</p>
               </div>
             ))}
@@ -732,7 +629,7 @@ export default function Portfolio() {
 
         <section id="contacto" className="section contact section-landmark">
           <p className="eyebrow" data-reveal>
-            07 / CONVERSEMOS
+            06 / CONVERSEMOS
           </p>
           <SectionHeading description="Disponible para conversar sobre análisis, estadística, visualización y sistemas de información.">
             La próxima buena pregunta
@@ -776,6 +673,12 @@ export default function Portfolio() {
                 <SocialIcon type="phone" /> Teléfono
               </span>
               +1 829-553-1466 <i aria-hidden="true">↗</i>
+            </a>
+            <a href={cvFile} download>
+              <span>
+                <Download aria-hidden="true" size={18} strokeWidth={1.8} /> CV
+              </span>
+              Descargar en PDF <i aria-hidden="true">↓</i>
             </a>
             <div>
               <span>Ubicación</span>Santo Domingo, República Dominicana

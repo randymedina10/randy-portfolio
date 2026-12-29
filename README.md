@@ -5,7 +5,7 @@ Portafolio personal de análisis de datos, estadística y programación. Diseño
 ## Contenido
 
 - Cinco casos: Power BI, Excel, SQL, regresión en R y modelos predictivos en Python.
-- Tres en raya —con modo local y rival computarizado en tres dificultades— y Tetris, ejecutados mediante Web Workers para una demo inmediata y sin dependencias externas.
+- Contribuciones institucionales publicadas, cursos con fecha y CV descargable.
 - Trayectoria, formación, herramientas y contacto profesional.
 
 ## Desarrollo
@@ -18,7 +18,7 @@ pnpm dev
 pnpm build
 ```
 
-La compilación estática se genera en `out/`. Los juegos se ejecutan localmente en Web Workers y conservan sus fuentes Python junto a la adaptación web.
+La compilación estática se genera en `out/`.
 
 ## Publicar en Vercel
 
@@ -31,7 +31,8 @@ El plan gratuito tiene límites: https://vercel.com/docs/plans/hobby. No se requ
 - `app/portfolio.tsx`: textos, proyectos y enlaces.
 - `app/globals.css`: colores, tipografía y responsive.
 - `public/images`: capturas y gráficos de los casos.
-- `public/games`: copias de distribución de los juegos. Sincronizar con sus repositorios al actualizarlos.
+- `app/portfolio-data.ts`: proyectos, cursos y contribuciones.
+- `public/cv`: CV en PDF.
 
 ## Repositorios
 
@@ -40,16 +41,11 @@ El plan gratuito tiene límites: https://vercel.com/docs/plans/hobby. No se requ
 - [sistema-ventas-sql](https://github.com/randymedina10/sistema-ventas-sql)
 - [regresion-estadistica-r](https://github.com/randymedina10/regresion-estadistica-r)
 - [modelos-predictivos-python](https://github.com/randymedina10/modelos-predictivos-python)
-- [tres-en-raya-python](https://github.com/randymedina10/tres-en-raya-python)
-- [tetris-python](https://github.com/randymedina10/tetris-python)
 
 ## Alcance y verificación
 
 Los nuevos análisis son proyectos personales reproducibles. Las métricas están calculadas por los scripts de R/Python, con diagnósticos y limitaciones documentados. Los libros de Excel y Power BI se conservan desde el repositorio original; no se atribuyen resultados empresariales no medidos.
 
-Pruebas de los motores Python: 8 casos (victoria, empate, movimientos inválidos, límites, pausa, líneas y fin de partida). La interacción visual completa en navegador no forma parte de esta verificación.
-
 ## Referencias
 
 Estructura inicial de referencia: https://v0-portfolio-recreate.vercel.app/ . Implementación propia; no incluye su código ni sus proyectos.
-Los motores Python se mantienen como fuente de referencia y las adaptaciones JavaScript replican sus reglas para que la demo web no dependa de un CDN.
