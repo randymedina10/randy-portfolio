@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const title = 'Randy A. Medina | Analista de Datos y Estadístico';
+const title = 'Randy A. Medina | Analista de Datos y estudiante de Estadística';
 const description =
-  'Portafolio de Randy A. Medina: estadística, análisis de datos, Power BI, Python, R, SQL y sistemas de información para entender y decidir.';
+  'Portafolio de Randy A. Medina, analista de datos en la Oficina Nacional de Estadística y estudiante de término de Estadística: Power BI, Excel, SQL, Python y R.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://randy-portfolio-delta.vercel.app'),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1728,
         height: 907,
-        alt: 'Randy A. Medina · Analista de Datos y Estadístico',
+        alt: 'Randy A. Medina · Analista de Datos',
       },
     ],
   },

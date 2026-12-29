@@ -378,7 +378,8 @@ h3 {
   border-color: var(--primary);
   color: var(--foreground);
 }
-.filters .active {
+.filters .active,
+.filters .active:hover {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--background);
@@ -469,8 +470,21 @@ h3 {
   padding-top: 18px;
   font-size: 14px;
 }
+.copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 6px 0;
+  background: none;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.case-title:focus {
+  outline: none;
+}
 .sql-preview {
-  padding: 28px;
+  padding: 20px 28px;
   color: var(--muted-foreground);
   text-align: left;
 }
@@ -480,12 +494,10 @@ h3 {
 }
 .sql-preview code {
   display: block;
-  margin: 20px 0;
+  margin: 12px 0;
   color: var(--foreground);
-  font: 20px/1.7 monospace;
-}
-.sql-preview i {
-  color: var(--primary);
+  font: 15px/1.6 monospace;
+  white-space: pre-wrap;
 }
 .sql-preview small {
   font-size: 11px;
@@ -673,12 +685,6 @@ h3 {
   margin-bottom: 26px;
   color: var(--muted-foreground);
 }
-.contribution .contribution-work {
-  font-size: 15px;
-}
-.contribution-work strong {
-  color: var(--foreground);
-}
 .contribution-foot {
   display: flex;
   flex-wrap: wrap;
@@ -689,6 +695,9 @@ h3 {
   padding-top: 18px;
   color: var(--muted-foreground);
   font-size: 14px;
+}
+.nav-contact {
+  display: none;
 }
 .hero-actions {
   display: flex;
@@ -884,6 +893,18 @@ footer {
   .nav {
     flex-wrap: wrap;
   }
+  .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    padding: 9px 15px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+  }
   .nav nav {
     width: 100%;
     overflow-x: auto;
@@ -915,6 +936,16 @@ footer {
 }
 
 @media (max-width: 700px) {
+  .case-modal .project-links {
+    flex-wrap: wrap;
+  }
+  .sql-preview {
+    padding: 16px 20px;
+  }
+  .sql-preview code {
+    margin: 8px 0;
+    font-size: 13px;
+  }
   html {
     scroll-padding-top: 150px;
   }

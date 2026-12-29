@@ -22,27 +22,29 @@ export const projects = [
     tag: 'BUSINESS INTELLIGENCE',
     tool: 'POWER BI',
     title: 'Las personas detrás de la rotación',
-    desc: 'Un análisis de recursos humanos para explorar bajas, satisfacción laboral y perfiles de empleados.',
+    desc: '¿En qué departamento es más probable una baja? Comparación de tasas entre 1,464 empleados.',
+    slug: 'rotacion',
     image: 'power-bi.png',
+    alt: 'Dashboard de rotación: 1,464 empleados, 235 bajas y tasa de 16.1 %. Administración suma 87 bajas y Ventas 52; Operaciones es el departamento más grande, con 538 empleados.',
     repo: 'analisis-rrhh-power-bi',
     type: 'Business Intelligence',
     status: 'Caso de portafolio',
     metrics: [
-      '1,417 empleados',
-      '16.3 % de rotación',
-      'Ventas: 25.1 % de bajas',
+      '1,464 empleados',
+      '16.1 % de rotación',
+      'Ventas: 24.6 % de bajas',
     ],
     problem:
       'Entender qué perfiles, departamentos y condiciones aparecen con mayor frecuencia en la rotación.',
-    data: 'Datos de recursos humanos de una empresa farmacéutica en India.',
+    data: 'CSV de recursos humanos de una empresa farmacéutica en India: 1,480 filas y 1,464 empleados distintos.',
     method:
-      'Preparación en Power Query, medidas DAX y un dashboard segmentado por departamento, salario, edad y rol.',
+      'Una fila por empleado en Power Query (se retiran 16 filas repetidas), tasa de bajas en DAX y un dashboard que se filtra por departamento y edad.',
     finding:
-      'Administración acumula más bajas (84 de 231), pero Ventas tiene la tasa más alta: 25.1 % (52 de 207) frente a 20.7 % (84 de 406).',
+      'Administración acumula más bajas (87 de 235), pero Ventas tiene la tasa más alta: 24.6 % (52 de 211) frente a 20.8 % (87 de 419).',
     deliverable:
-      'Dashboard interactivo con 1,417 empleados analizados y segmentación por departamento, edad, salario y rol.',
+      'Dashboard interactivo en Power BI y un script que reproduce las cifras desde el CSV.',
     limitation:
-      'Las diferencias observadas describen asociaciones en este conjunto de datos; no demuestran causalidad ni impacto empresarial.',
+      'Las diferencias son descriptivas y no demuestran causalidad. En 7 empleados repetidos el rango salarial difiere entre filas, lo que puede variar ligeramente esos recuentos.',
     technologies: 'Power BI · Power Query · DAX',
   },
   {
@@ -50,7 +52,9 @@ export const projects = [
     tool: 'EXCEL',
     title: 'Ventas que cuentan una historia',
     desc: 'Ventas, ganancias, clientes y territorio reunidos en un dashboard para explorar el desempeño del negocio.',
+    slug: 'ventas-excel',
     image: 'excel.png',
+    alt: 'Dashboard de ventas: $1,928,888 vendidos y $247,961 de ganancia, con ventas por categoría, mes y estado, ganancia por año y los cinco clientes principales.',
     repo: 'dashboard-ventas-excel',
     type: 'Business Intelligence',
     status: 'Caso de portafolio',
@@ -61,7 +65,7 @@ export const projects = [
     ],
     problem:
       'Reunir en una sola lectura el desempeño mensual, territorial y por cliente del negocio.',
-    data: 'Registros de ventas, ganancias, clientes, categorías y estados incluidos en el libro del proyecto.',
+    data: '8,314 registros de venta de 2021 a 2024, con ganancia, cliente, categoría y estado.',
     method:
       'Tablas dinámicas, gráficos vinculados y segmentadores para navegar los resultados.',
     finding:
@@ -77,11 +81,13 @@ export const projects = [
     tool: 'R',
     title: 'El peso de una buena explicación',
     desc: '¿Cómo se relacionan el peso y la potencia con el consumo de combustible? Regresión múltiple con mtcars.',
+    slug: 'regresion-r',
     image: 'regression.png',
+    alt: 'Gráfico de dispersión de 32 automóviles: a mayor peso, menor rendimiento en millas por galón, con la recta de ajuste descendente.',
     repo: 'regresion-estadistica-r',
     type: 'Estadística',
     status: 'Proyecto reproducible',
-    metrics: ['32 automóviles', 'R² ajustado 0.815', 'RMSE LOO 2.78 mpg'],
+    metrics: ['32 automóviles', 'Error: 2.78 mpg', 'Referencia: 6.12 mpg'],
     problem:
       'Estimar cómo se relacionan el peso y la potencia con el consumo de combustible.',
     data: '32 automóviles del conjunto histórico mtcars.',
@@ -100,18 +106,24 @@ export const projects = [
     tool: 'PYTHON',
     title: 'De la química a la predicción',
     desc: 'Comparación de modelos para identificar tres cultivares de vino a partir de sus mediciones químicas.',
+    slug: 'clasificacion-python',
     image: 'prediction.png',
+    alt: 'Matriz de confusión de la prueba: 15, 18 y 12 muestras de los cultivares 1, 2 y 3, todas en la diagonal, sin errores.',
     repo: 'modelos-predictivos-python',
     type: 'Data Analytics',
     status: 'Proyecto reproducible',
-    metrics: ['178 muestras', '13 variables', '100 % de exactitud en prueba'],
+    metrics: [
+      '178 muestras',
+      'F1 macro 0.985 en validación cruzada',
+      '45 de 45 en prueba',
+    ],
     problem:
       'Clasificar tres cultivares de vino mediante sus mediciones químicas.',
     data: '178 muestras y 13 variables del conjunto Wine de UCI; 133 para entrenamiento y 45 para prueba.',
     method:
       'Comparación de baseline, regresión logística y random forest con validación cruzada estratificada de cinco particiones.',
     finding:
-      'Random forest fue el modelo seleccionado: F1 macro de 0.985 en validación cruzada y 100 % de exactitud en las 45 muestras de prueba.',
+      'Random forest fue el modelo seleccionado: F1 macro medio de 0.985 en validación cruzada y 45 de 45 muestras de prueba bien clasificadas.',
     deliverable:
       'Pipeline reproducible con separación estratificada, comparación de tres modelos, predicciones auditables y matriz de confusión.',
     limitation:
@@ -122,8 +134,10 @@ export const projects = [
     tag: 'BASES DE DATOS',
     tool: 'SQL SERVER',
     title: 'Una base sólida para cada venta',
-    desc: 'Un sistema relacional que conecta clientes, productos, inventario y transacciones para consultar el negocio.',
+    desc: 'Base relacional con datos de prueba para consultar ventas por vendedor, inventario por sucursal y compras.',
+    slug: 'ventas-sql',
     image: null,
+    alt: '',
     repo: 'sistema-ventas-sql',
     type: 'Data Systems',
     status: 'Proyecto de práctica',
@@ -136,7 +150,7 @@ export const projects = [
     finding:
       'Las consultas integran inventario por sucursal, ventas por vendedor, unidades por producto, compras y métodos de pago.',
     deliverable:
-      'Script SQL Server con 12 tablas, 12 claves foráneas, datos de prueba y 9 consultas SELECT con JOIN y agregaciones.',
+      'Script SQL Server con 12 tablas, 12 claves foráneas, datos de prueba y 9 consultas: dos listados y siete con JOIN o agregaciones.',
     limitation:
       'Es un esquema educativo con datos ficticios. No incluye seguridad, procedimientos de despliegue ni controles propios de producción.',
     technologies: 'SQL Server · Modelo relacional · Consultas SQL',
@@ -157,7 +171,7 @@ export const areas = [
   ],
   [
     'Data Systems',
-    'Bases de datos y programación para organizar información y automatizar tareas.',
+    'Bases de datos relacionales y consultas SQL para organizar e integrar información.',
     '03',
   ],
   [
@@ -249,24 +263,22 @@ export const courses: {
 ];
 
 // Solo trabajos ya publicados oficialmente.
-export const contributionRole = 'Apoyo técnico · ONE';
-
 export const contributions = [
   {
     type: 'Plan nacional',
     year: '2026',
+    credit: 'Apoyo técnico',
     title: 'Plan Estadístico Nacional 2025-2028',
     desc: 'Instrumento que orienta la producción, la coordinación y la calidad de las estadísticas oficiales del país.',
-    work: 'Cruces de datos y análisis de indicadores y operaciones estadísticas.',
     url: 'https://www.one.gob.do/publicaciones/2026/plan-estadistico-nacional-2025-2028/',
   },
   {
     type: 'Diagnóstico e informe',
     year: '2026',
+    credit: 'Equipo técnico',
     title:
       'Aprovechamiento estadístico de los registros administrativos sobre migración',
     desc: 'Diagnóstico del uso estadístico de los registros administrativos sobre migración en instituciones priorizadas.',
-    work: 'Cruces de datos y análisis de indicadores y operaciones estadísticas.',
     url: 'https://www.one.gob.do/publicaciones/2026/diagnostico-e-informe-de-aprovechamiento-estadistico-de-los-registros-administrativos-sobre-migracion-de-instituciones-priorizadas/',
   },
 ] as const;

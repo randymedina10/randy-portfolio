@@ -1,7 +1,13 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowUp, Download, Mail } from 'lucide-react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from 'react';
+import { ArrowUp, Check, Download, Link2, Mail } from 'lucide-react';
 import {
   Dialog,
   DialogClose,
@@ -12,7 +18,6 @@ import {
 import {
   areas,
   capabilities,
-  contributionRole,
   contributions,
   courses,
   cvFile,
@@ -24,6 +29,11 @@ import {
 } from './portfolio-data';
 
 type Project = (typeof projects)[number];
+
+const caseHash = (project: Project) => '#caso-' + project.slug;
+const caseFromHash = () =>
+  projects.find((project) => caseHash(project) === window.location.hash) ??
+  null;
 
 const sqlDiagramNodes = [
   ['Usuarios', 24, 22],
@@ -150,44 +160,48 @@ function ProjectCard({
   index: number;
   onSelect: (project: Project) => void;
 }) {
+  const openCase = (event: MouseEvent) => {
+    // Ctrl, Cmd o Mayús conservan el comportamiento normal del enlace.
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    onSelect(project);
+  };
   return (
     <article
+      id={'caso-' + project.slug}
       className="project"
       data-reveal
       style={{ '--delay': `${(index % 2) * 90}ms` } as CSSProperties}
     >
-      <button
+      <a
         className="project-visual"
-        onClick={() => onSelect(project)}
+        href={caseHash(project)}
+        onClick={openCase}
         aria-label={'Ver caso: ' + project.title}
       >
         {project.image ? (
           // oxlint-disable-next-line next/no-img-element -- Static export uses local, dimensioned portfolio captures.
           <img
             src={'/images/' + project.image}
-            alt={'Visualización del proyecto ' + project.title}
+            alt={project.alt}
             loading="lazy"
             width="1500"
             height="950"
           />
         ) : (
-          <div className="sql-preview">
-            <span>VENTAS / ESQUEMA RELACIONAL</span>
-            <code>
-              SELECT
-              <br />
-              &nbsp; cliente, producto,
-              <br />
-              &nbsp; SUM(total) AS ventas
-              <br />
-              FROM decisiones
-              <br />
-              <i>GROUP BY lo_que_importa;</i>
-            </code>
-            <small>Representación conceptual del proyecto</small>
+          <div className="sql-preview" aria-hidden="true">
+            <span>VENTAS POR VENDEDOR / SQL SERVER</span>
+            <code>{`SELECT u.nombre AS vendedor,
+  COUNT(*) AS numventas,
+  SUM(v.total) AS totalvendido
+FROM Ventas v
+JOIN Usuarios u
+  ON v.UsuarioID = u.UsuarioID
+GROUP BY u.nombre;`}</code>
+            <small>Una de las 9 consultas del repositorio</small>
           </div>
         )}
-      </button>
+      </a>
       <div className="project-copy">
         <p className="eyebrow">
           {project.tag} <span>/ {project.tool}</span>
@@ -201,9 +215,14 @@ function ProjectCard({
           ))}
         </div>
         <div className="project-links">
-          <button className="text-link" onClick={() => onSelect(project)}>
+          <a
+            className="text-link"
+            href={caseHash(project)}
+            onClick={openCase}
+            aria-label={'Ver caso completo: ' + project.title}
+          >
             Ver caso completo <i aria-hidden="true">↗</i>
-          </button>
+          </a>
           <a
             href={github + project.repo}
             target="_blank"
@@ -221,6 +240,8 @@ function ProjectCard({
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
   const [selected, setSelected] = useState<Project | null>(null);
+  const [copied, setCopied] = useState(false);
+  const caseTitle = useRef<HTMLHeadingElement>(null);
   const [activeSection, setActiveSection] = useState('');
   const [showTop, setShowTop] = useState(false);
 
@@ -275,6 +296,39 @@ export default function Portfolio() {
     };
   }, []);
 
+  // Cada caso tiene su propia dirección: abrirla muestra el caso y «atrás» lo cierra.
+  useEffect(() => {
+    const syncCase = () => {
+      setCopied(false);
+      setSelected(caseFromHash());
+    };
+    syncCase();
+    window.addEventListener('popstate', syncCase);
+    window.addEventListener('hashchange', syncCase);
+    return () => {
+      window.removeEventListener('popstate', syncCase);
+      window.removeEventListener('hashchange', syncCase);
+    };
+  }, []);
+
+  const openCase = (project: Project) => {
+    window.history.pushState(null, '', caseHash(project));
+    setCopied(false);
+    setSelected(project);
+  };
+  const closeCase = () => {
+    window.history.replaceState(null, '', '#proyectos');
+    setSelected(null);
+  };
+  const copyCaseLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const filteredProjects = projects.filter(
     (project) => filter === 'Todos' || project.type === filter,
   );
@@ -285,7 +339,7 @@ export default function Portfolio() {
         Saltar al contenido
       </a>
       <header className="nav">
-        <a className="brand" href="#contenido" aria-label="Ir al inicio">
+        <a className="brand" href="#contenido">
           <b aria-hidden="true">
             R<span>.</span>
           </b>
@@ -293,6 +347,9 @@ export default function Portfolio() {
             <strong>Randy A. Medina</strong>
             <small>Analista de Datos</small>
           </span>
+        </a>
+        <a className="nav-contact" href="#contacto">
+          <Mail aria-hidden="true" size={15} /> Contacto
         </a>
         <nav aria-label="Principal">
           {navItems.map(([label, id]) => (
@@ -309,7 +366,6 @@ export default function Portfolio() {
             href={github}
             target="_blank"
             rel="noreferrer"
-            aria-label="Ver GitHub de Randy Medina"
           >
             <SocialIcon type="github" /> GitHub <i aria-hidden="true">↗</i>
           </a>
@@ -327,10 +383,12 @@ export default function Portfolio() {
           </h1>
           <div className="hero-bottom" data-reveal>
             <p className="intro">
-              Soy <strong>Randy A. Medina.</strong> Analista de datos y
-              estudiante de término de Estadística. Trabajo con información del
-              Sistema Estadístico Nacional: desde su levantamiento y preparación
-              hasta el análisis y la comunicación de resultados.
+              Soy <strong>Randy A. Medina</strong>, analista de datos y
+              estudiante de término de Estadística. En la Oficina Nacional de
+              Estadística (ONE) actualizo inventarios de registros
+              administrativos y evalúo la consistencia de indicadores
+              nacionales. Aquí puedes revisar cómo trabajo con Power BI, Excel,
+              SQL, Python y R.
             </p>
             <div className="hero-actions">
               <a href={cvFile} className="cv-button" download>
@@ -417,7 +475,7 @@ export default function Portfolio() {
               <ProjectCard
                 project={project}
                 index={index}
-                onSelect={setSelected}
+                onSelect={openCase}
                 key={project.repo}
               />
             ))}
@@ -447,63 +505,47 @@ export default function Portfolio() {
                 Técnico de levantamiento y análisis de operaciones estadísticas
               </h3>
               <p className="role-lead">
-                Trabajo técnico con operaciones estadísticas, registros
-                administrativos e indicadores nacionales: desde el levantamiento
-                y la limpieza hasta la documentación y presentación de
-                resultados.
+                Trabajo con registros administrativos e indicadores nacionales:
+                desde la depuración de los datos hasta los informes y manuales.
               </p>
               <ol className="experience-list">
                 <li>
                   <span>01</span>
                   <p>
-                    Levantamiento, actualización y monitoreo de operaciones
-                    estadísticas y registros administrativos de las
-                    instituciones que conforman el Sistema Estadístico Nacional
-                    (SEN).
+                    Actualización de los inventarios de operaciones estadísticas
+                    y registros administrativos de las instituciones del Sistema
+                    Estadístico Nacional (SEN), con preparación y depuración de
+                    sus bases de datos en Excel.
                   </p>
                 </li>
                 <li>
                   <span>02</span>
                   <p>
-                    Monitoreo y evaluación de los indicadores país de los
-                    Objetivos de Desarrollo Sostenible (ODS), así como su
-                    actualización periódica.
+                    Seguimiento y actualización periódica de los indicadores
+                    país de los Objetivos de Desarrollo Sostenible (ODS).
                   </p>
                 </li>
                 <li>
                   <span>03</span>
                   <p>
-                    Manejo de bases de datos de los diferentes inventarios del
-                    departamento.
+                    Evaluación de la factibilidad y consistencia de los
+                    indicadores que demandan los ODS, el Plan Nacional
+                    Plurianual del Sector Público, el Consenso de Montevideo y
+                    la Estrategia Nacional de Desarrollo.
                   </p>
                 </li>
                 <li>
                   <span>04</span>
                   <p>
-                    Creación de dashboards informativos para la presentación de
-                    indicadores.
+                    Elaboración de dashboards de indicadores, informes, manuales
+                    metodológicos y manuales de uso.
                   </p>
                 </li>
                 <li>
                   <span>05</span>
                   <p>
-                    Preparación, limpieza y presentación de bases de datos en
-                    Excel.
-                  </p>
-                </li>
-                <li>
-                  <span>06</span>
-                  <p>
-                    Creación de informes, manuales metodológicos y manuales de
-                    uso, de acuerdo con las necesidades del departamento.
-                  </p>
-                </li>
-                <li>
-                  <span>07</span>
-                  <p>
-                    Análisis de factibilidad y consistencia de indicadores de
-                    demanda: ODS, Plan Nacional Plurianual del Sector Público,
-                    Consenso de Montevideo y Estrategia Nacional de Desarrollo.
+                    Cruces de datos y análisis de indicadores y operaciones
+                    estadísticas para dos publicaciones oficiales de 2026.
                   </p>
                 </li>
               </ol>
@@ -586,14 +628,14 @@ export default function Portfolio() {
           <p className="eyebrow" data-reveal>
             05 / CONTRIBUCIONES
           </p>
-          <SectionHeading description="Publicaciones oficiales de la Oficina Nacional de Estadística en las que he dado apoyo técnico y las capacidades que aplico en ese trabajo.">
+          <SectionHeading description="Dos publicaciones oficiales de la Oficina Nacional de Estadística para las que realicé cruces de datos y análisis de indicadores y operaciones estadísticas.">
             Herramientas al servicio
             <br />
             <em>de una contribución.</em>
           </SectionHeading>
           <div className="contributions">
             {contributions.map(
-              ({ type, year, title, desc, work, url }, index) => (
+              ({ type, year, credit, title, desc, url }, index) => (
                 <a
                   key={url}
                   className="contribution"
@@ -608,11 +650,8 @@ export default function Portfolio() {
                   </span>
                   <h3>{title}</h3>
                   <p>{desc}</p>
-                  <p className="contribution-work">
-                    <strong>Mi aporte:</strong> {work}
-                  </p>
                   <span className="contribution-foot">
-                    <span>{contributionRole}</span>
+                    <span>{credit} · ONE</span>
                     <span className="text-link">
                       Ver publicación <i aria-hidden="true">↗</i>
                     </span>
@@ -654,23 +693,13 @@ export default function Portfolio() {
               </span>
               randymedinaa5@gmail.com <i aria-hidden="true">↗</i>
             </a>
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Ver GitHub de Randy Medina"
-            >
+            <a href={github} target="_blank" rel="noreferrer">
               <span>
                 <SocialIcon type="github" /> GitHub
               </span>
               randymedina10 <i aria-hidden="true">↗</i>
             </a>
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Ver LinkedIn de Randy Medina"
-            >
+            <a href={linkedin} target="_blank" rel="noreferrer">
               <span>
                 <SocialIcon type="linkedin" /> LinkedIn
               </span>
@@ -704,25 +733,28 @@ export default function Portfolio() {
       <Dialog
         open={Boolean(selected)}
         onOpenChange={(open) => {
-          if (!open) setSelected(null);
+          if (!open) closeCase();
         }}
       >
-        <DialogContent className="case-modal" showCloseButton={false}>
+        <DialogContent
+          className="case-modal"
+          showCloseButton={false}
+          initialFocus={caseTitle}
+        >
           {selected && (
             <>
               <p className="eyebrow">
                 {selected.status} · {selected.tool}
               </p>
-              <DialogTitle className="case-title">{selected.title}</DialogTitle>
+              <DialogTitle ref={caseTitle} tabIndex={-1} className="case-title">
+                {selected.title}
+              </DialogTitle>
               <DialogDescription className="case-description">
                 {selected.desc}
               </DialogDescription>
               {selected.image && (
                 // oxlint-disable-next-line next/no-img-element -- Static export uses a local, dimensioned case-study image.
-                <img
-                  src={'/images/' + selected.image}
-                  alt={'Resultados de ' + selected.title}
-                />
+                <img src={'/images/' + selected.image} alt={selected.alt} />
               )}
               <dl className="case-study-grid">
                 <div>
@@ -766,6 +798,20 @@ export default function Portfolio() {
                 >
                   Explorar repositorio <i aria-hidden="true">↗</i>
                 </a>
+                <button
+                  type="button"
+                  className="copy-link"
+                  onClick={copyCaseLink}
+                >
+                  {copied ? (
+                    <Check aria-hidden="true" size={15} />
+                  ) : (
+                    <Link2 aria-hidden="true" size={15} />
+                  )}{' '}
+                  <span aria-live="polite">
+                    {copied ? 'Enlace copiado' : 'Copiar enlace'}
+                  </span>
+                </button>
                 <DialogClose className="pill">Cerrar</DialogClose>
               </div>
             </>
