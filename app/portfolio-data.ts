@@ -185,66 +185,79 @@ export const cvFile = '/cv/CV-Randy-Medina.pdf';
 export const courses: {
   name: string;
   source: string;
-  date?: string;
+  date: string;
   hours?: string;
-  certificate?: string;
+  file: string;
+  verify?: string;
 }[] = [
   {
     name: 'Aplicación del Código Nacional de Buenas Prácticas para las Estadísticas Oficiales',
     source: 'Escuela Nacional de Estadística · ONE',
+    file: 'codigo-buenas-practicas-one.pdf',
     date: 'DIC 2026',
   },
   {
     name: 'Estadística, programación y análisis de datos con R',
     source: 'Udemy',
+    file: 'r-estadistica-udemy.pdf',
     date: 'DIC 2026',
     hours: '9.5 H',
-    certificate: 'https://ude.my/UC-786f499c-2a0b-4ef7-86d5-be4eacfa2236',
+    verify: 'https://ude.my/UC-786f499c-2a0b-4ef7-86d5-be4eacfa2236',
   },
   {
     name: 'Diplomado en Arquitectura de Datos y Estadísticas para la Gestión Pública',
     source: 'Escuela Nacional de Estadística · ONE',
+    file: 'arquitectura-de-datos-one.pdf',
     date: 'NOV 2026',
     hours: '66 H',
   },
   {
     name: 'Análisis en Microsoft Excel: Power Pivot, DAX y Power Query',
     source: 'Udemy',
+    file: 'excel-power-pivot-dax-udemy.pdf',
     date: 'SEP 2026',
     hours: '28 H',
-    certificate: 'https://ude.my/UC-7535354c-c4a6-4a61-bb97-b0854228c423',
+    verify: 'https://ude.my/UC-7535354c-c4a6-4a61-bb97-b0854228c423',
   },
   {
     name: 'Building Hands-on Skills in Deterministic and Probabilistic Record Linkage',
     source: 'División de Estadística de las Naciones Unidas · Data For Now',
+    file: 'record-linkage-onu.pdf',
     date: 'AGO 2026',
     hours: '27 H',
   },
   {
     name: 'Power BI Introducción',
     source: 'Universidad Domínico Americano (UNICDA)',
+    file: 'power-bi-unicda.pdf',
     date: 'MAR 2026',
-    hours: '20 H',
-  },
-  {
-    name: 'Introducción a la Base de Datos',
-    source: 'Instituto Tecnológico de Las Américas (ITLA)',
-    date: 'JUN 2024',
     hours: '20 H',
   },
   {
     name: 'Ciencia de Datos para la Explotación de Datos',
     source: 'Escuela Nacional de Estadística · ONE',
+    file: 'ciencia-de-datos-one.pdf',
+    date: 'MAR 2026',
+  },
+  {
+    name: 'Introducción a la Base de Datos',
+    source: 'Instituto Tecnológico de Las Américas (ITLA)',
+    file: 'base-de-datos-itla.pdf',
+    date: 'JUN 2024',
+    hours: '20 H',
   },
 ];
 
 // Solo trabajos ya publicados oficialmente.
+export const contributionRole = 'Apoyo técnico · ONE';
+
 export const contributions = [
   {
     type: 'Plan nacional',
     year: '2026',
     title: 'Plan Estadístico Nacional 2025-2028',
     desc: 'Instrumento que orienta la producción, la coordinación y la calidad de las estadísticas oficiales del país.',
+    work: 'Cruces de datos y análisis de indicadores y operaciones estadísticas.',
     url: 'https://www.one.gob.do/publicaciones/2026/plan-estadistico-nacional-2025-2028/',
   },
   {
@@ -253,6 +266,7 @@ export const contributions = [
     title:
       'Aprovechamiento estadístico de los registros administrativos sobre migración',
     desc: 'Diagnóstico del uso estadístico de los registros administrativos sobre migración en instituciones priorizadas.',
+    work: 'Cruces de datos y análisis de indicadores y operaciones estadísticas.',
     url: 'https://www.one.gob.do/publicaciones/2026/diagnostico-e-informe-de-aprovechamiento-estadistico-de-los-registros-administrativos-sobre-migracion-de-instituciones-priorizadas/',
   },
 ] as const;

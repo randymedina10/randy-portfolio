@@ -639,8 +639,10 @@ h3 {
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
-.courses .text-link {
-  display: inline-block;
+.course-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
   margin-top: 10px;
   font-size: 14px;
 }
@@ -670,6 +672,12 @@ h3 {
 .contribution p {
   margin-bottom: 26px;
   color: var(--muted-foreground);
+}
+.contribution .contribution-work {
+  font-size: 15px;
+}
+.contribution-work strong {
+  color: var(--foreground);
 }
 .contribution-foot {
   display: flex;

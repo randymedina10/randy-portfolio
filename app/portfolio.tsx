@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowUp, Download, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Download, Mail } from 'lucide-react';
 import {
   Dialog,
   DialogClose,
@@ -12,6 +12,7 @@ import {
 import {
   areas,
   capabilities,
+  contributionRole,
   contributions,
   courses,
   cvFile,
@@ -112,11 +113,7 @@ function SectionHeading({
   );
 }
 
-function SocialIcon({
-  type,
-}: {
-  type: 'github' | 'linkedin' | 'mail' | 'phone';
-}) {
+function SocialIcon({ type }: { type: 'github' | 'linkedin' | 'mail' }) {
   if (type === 'github')
     return (
       <svg
@@ -141,8 +138,7 @@ function SocialIcon({
         <path d="M20.5 3H3.5A.5.5 0 0 0 3 3.5v17a.5.5 0 0 0 .5.5h17a.5.5 0 0 0 .5-.5v-17a.5.5 0 0 0-.5-.5ZM8.3 18H5.7V9.7h2.6V18ZM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18.3 18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.2v4h-2.6V9.7h2.5v1.1h.1c.3-.7 1.2-1.4 2.5-1.4 2.6 0 3.1 1.7 3.1 4V18Z" />
       </svg>
     );
-  const Icon = type === 'mail' ? Mail : Phone;
-  return <Icon aria-hidden="true" size={18} strokeWidth={1.8} />;
+  return <Mail aria-hidden="true" size={18} strokeWidth={1.8} />;
 }
 
 function ProjectCard({
@@ -332,9 +328,9 @@ export default function Portfolio() {
           <div className="hero-bottom" data-reveal>
             <p className="intro">
               Soy <strong>Randy A. Medina.</strong> Analista de datos y
-              estudiante de Estadística. Trabajo con información del Sistema
-              Estadístico Nacional: desde su levantamiento y preparación hasta
-              el análisis y la comunicación de resultados.
+              estudiante de término de Estadística. Trabajo con información del
+              Sistema Estadístico Nacional: desde su levantamiento y preparación
+              hasta el análisis y la comunicación de resultados.
             </p>
             <div className="hero-actions">
               <a href={cvFile} className="cv-button" download>
@@ -506,7 +502,8 @@ export default function Portfolio() {
                   <span>07</span>
                   <p>
                     Análisis de factibilidad y consistencia de indicadores de
-                    demanda (PNPSP, ODS, CMV y END).
+                    demanda: ODS, Plan Nacional Plurianual del Sector Público,
+                    Consenso de Montevideo y Estrategia Nacional de Desarrollo.
                   </p>
                 </li>
               </ol>
@@ -526,7 +523,7 @@ export default function Portfolio() {
           <div className="education-main" data-reveal>
             <span className="date">AGO 2022 — PRESENTE</span>
             <div>
-              <span className="badge">EN CURSO</span>
+              <span className="badge">ESTUDIANTE DE TÉRMINO</span>
               <h3>
                 Licenciatura en Estadística
                 <br />
@@ -544,7 +541,7 @@ export default function Portfolio() {
           </h3>
           <div className="courses">
             {courses.map(
-              ({ name, source, date, hours, certificate }, index) => (
+              ({ name, source, date, hours, file, verify }, index) => (
                 <div
                   key={name}
                   data-reveal
@@ -552,24 +549,33 @@ export default function Portfolio() {
                     { '--delay': `${(index % 2) * 70}ms` } as CSSProperties
                   }
                 >
-                  {date && (
-                    <span className="course-meta">
-                      {[date, hours].filter(Boolean).join(' · ')}
-                    </span>
-                  )}
+                  <span className="course-meta">
+                    {[date, hours].filter(Boolean).join(' · ')}
+                  </span>
                   <h4>{name}</h4>
                   <p>{source}</p>
-                  {certificate && (
+                  <div className="course-links">
                     <a
                       className="text-link"
-                      href={certificate}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={'Ver certificado de ' + name}
+                      href={'/certificados/' + file}
+                      download={'Certificado-Randy-Medina-' + file}
+                      aria-label={'Descargar certificado de ' + name}
                     >
-                      Ver certificado <i aria-hidden="true">↗</i>
+                      Descargar certificado <i aria-hidden="true">↓</i>
                     </a>
-                  )}
+                    {verify && (
+                      <a
+                        href={verify}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={
+                          'Verificar en Udemy el certificado de ' + name
+                        }
+                      >
+                        Verificar <i aria-hidden="true">↗</i>
+                      </a>
+                    )}
+                  </div>
                 </div>
               ),
             )}
@@ -580,35 +586,40 @@ export default function Portfolio() {
           <p className="eyebrow" data-reveal>
             05 / CONTRIBUCIONES
           </p>
-          <SectionHeading description="Publicaciones oficiales de la Oficina Nacional de Estadística en las que he colaborado y las capacidades que aplico en ese trabajo.">
+          <SectionHeading description="Publicaciones oficiales de la Oficina Nacional de Estadística en las que he dado apoyo técnico y las capacidades que aplico en ese trabajo.">
             Herramientas al servicio
             <br />
             <em>de una contribución.</em>
           </SectionHeading>
           <div className="contributions">
-            {contributions.map(({ type, year, title, desc, url }, index) => (
-              <a
-                key={url}
-                className="contribution"
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                data-reveal
-                style={{ '--delay': `${index * 90}ms` } as CSSProperties}
-              >
-                <span className="course-meta">
-                  {type} · {year}
-                </span>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-                <span className="contribution-foot">
-                  <span>Colaborador · ONE</span>
-                  <span className="text-link">
-                    Ver publicación <i aria-hidden="true">↗</i>
+            {contributions.map(
+              ({ type, year, title, desc, work, url }, index) => (
+                <a
+                  key={url}
+                  className="contribution"
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-reveal
+                  style={{ '--delay': `${index * 90}ms` } as CSSProperties}
+                >
+                  <span className="course-meta">
+                    {type} · {year}
                   </span>
-                </span>
-              </a>
-            ))}
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                  <p className="contribution-work">
+                    <strong>Mi aporte:</strong> {work}
+                  </p>
+                  <span className="contribution-foot">
+                    <span>{contributionRole}</span>
+                    <span className="text-link">
+                      Ver publicación <i aria-hidden="true">↗</i>
+                    </span>
+                  </span>
+                </a>
+              ),
+            )}
           </div>
           <h3 className="subheading" data-reveal>
             Capacidades
@@ -664,15 +675,6 @@ export default function Portfolio() {
                 <SocialIcon type="linkedin" /> LinkedIn
               </span>
               randymedinaa5 <i aria-hidden="true">↗</i>
-            </a>
-            <a
-              href="tel:+18295531466"
-              aria-label="Llamar a Randy Medina al +1 829 553 1466"
-            >
-              <span>
-                <SocialIcon type="phone" /> Teléfono
-              </span>
-              +1 829-553-1466 <i aria-hidden="true">↗</i>
             </a>
             <a href={cvFile} download>
               <span>

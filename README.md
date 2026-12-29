@@ -32,7 +32,8 @@ El plan gratuito tiene límites: https://vercel.com/docs/plans/hobby. No se requ
 - `app/globals.css`: colores, tipografía y responsive.
 - `public/images`: capturas y gráficos de los casos.
 - `app/portfolio-data.ts`: proyectos, cursos y contribuciones.
-- `public/cv`: CV en PDF.
+- `public/cv`: CV en PDF, versión web sin teléfono.
+- `public/certificados`: certificados descargables de los cursos.
 
 ## Repositorios
 
